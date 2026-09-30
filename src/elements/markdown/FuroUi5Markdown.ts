@@ -21,8 +21,11 @@ import { TableCss } from "@/styles/table.css";
  *  - To notify the stream has ended send a `FieldNode` event `stream-ends`.
  *
  *  ##### When using the properties directly (html with js)
- *  - Enable the streaming mode with setting the attribute `streaming` to true.
- *  - To notify the stream has ended set the attribute `streaming` to false and the final markdown to the property `markdown`
+ *  - Enable the streaming mode by setting the property `streaming` to true (or adding the boolean attribute `streaming`).
+ *  - Assign the complete, accumulated markdown string (not the chunks) to `markdown` on every stream update.
+ *  - To notify the stream has ended set `streaming` to false (or remove the attribute). The current markdown is then
+ *    rendered once more with the final renderer; re-assigning `markdown` is not required.
+ *  - Note: `streaming="false"` is still truthy (HTML boolean attribute semantics), remove the attribute instead.
  *
  * #### Adding custom renderers
  *
@@ -52,7 +55,27 @@ export class FuroUi5Markdown extends LitElement {
   private _model: STRING = new STRING();
 
   // used to decide which md renderer we use
-  private streaming = false;
+  private _streaming = false;
+
+  /**
+   * Enables the lightweight stream renderer. Assign the complete (accumulated) markdown
+   * repeatedly while `streaming` is true. Setting it back to false triggers a final render
+   * of the current markdown with the full renderer.
+   */
+  @property({ type: Boolean, reflect: true })
+  public set streaming(value: boolean) {
+    const old = this._streaming;
+    this._streaming = value;
+    if (old && !value) {
+      // final non streaming render
+      this.renderMarkdown();
+    }
+    this.requestUpdate("streaming", old);
+  }
+
+  public get streaming(): boolean {
+    return this._streaming;
+  }
 
   get model(): STRING {
     return this._model;
@@ -111,9 +134,8 @@ export class FuroUi5Markdown extends LitElement {
    * This will trigger the final render.
    */
   private setStreamEnds = () => {
+    // the setter triggers the final non streaming render
     this.streaming = false;
-    // final non streaming render
-    this.readFromModel();
   };
 
   private readFromModel = (): void => {
@@ -131,17 +153,20 @@ export class FuroUi5Markdown extends LitElement {
   @property({ type: String })
   public set markdown(markdown: string) {
     this._markdown = markdown;
-    if (this.streaming) {
-      this._renderedMarkdown = html`${unsafeHTML(this.mdStream.render(markdown))}`;
-    } else {
-      this._renderedMarkdown = html`${unsafeHTML(this.mdFinal.render(markdown))}`;
-    }
-
-    this.requestUpdate();
+    this.renderMarkdown();
   }
 
   public get markdown(): string {
     return this._markdown;
+  }
+
+  /**
+   * Renders the current markdown with the stream or the final renderer.
+   */
+  private renderMarkdown(): void {
+    const md = this._streaming ? this.mdStream : this.mdFinal;
+    this._renderedMarkdown = html`${unsafeHTML(md.render(this._markdown))}`;
+    this.requestUpdate();
   }
 
   /**
@@ -233,7 +258,7 @@ export class FuroUi5Markdown extends LitElement {
 
         /* Level H5 */
         h5 {
-          font-size: var(--sapFontHeader5Sizee);
+          font-size: var(--sapFontHeader5Size);
         }
 
         /* Level H6 */

@@ -258,6 +258,60 @@ describe("FuroUi5Markdown", () => {
       assert.equal(strong.textContent, "hello");
       assert.equal(el.markdown, "**hello**");
     });
+
+    it("uses the stream renderer while the streaming property is true", async () => {
+      el.streaming = true;
+      el.markdown = "(c)";
+      await el.updateComplete;
+      const text = el.shadowRoot!.textContent;
+      assert.include(text, "(c)");
+      assert.notInclude(text, "©");
+    });
+
+    it("renders the latest complete string on repeated assignments while streaming", async () => {
+      el.streaming = true;
+      el.markdown = "# a";
+      await el.updateComplete;
+      el.markdown = "# ab (c)";
+      await el.updateComplete;
+      const h1 = el.shadowRoot!.querySelector("h1");
+      assert.isOk(h1);
+      assert.equal(h1.textContent, "ab (c)");
+      assert.lengthOf(el.shadowRoot!.querySelectorAll("h1"), 1);
+    });
+
+    it("re-renders with the final renderer when streaming is set to false", async () => {
+      el.streaming = true;
+      el.markdown = "(c)";
+      await el.updateComplete;
+      assert.include(el.shadowRoot!.textContent, "(c)");
+      el.streaming = false;
+      await el.updateComplete;
+      const text = el.shadowRoot!.textContent;
+      assert.include(text, "©");
+      assert.notInclude(text, "(c)");
+    });
+
+    it("reflects the streaming property to the attribute", async () => {
+      assert.isFalse(el.hasAttribute("streaming"));
+      el.streaming = true;
+      await el.updateComplete;
+      assert.isTrue(el.hasAttribute("streaming"));
+      el.streaming = false;
+      await el.updateComplete;
+      assert.isFalse(el.hasAttribute("streaming"));
+    });
+
+    it("starts in streaming mode with the streaming attribute", async () => {
+      const streamingEl: FuroUi5Markdown = await fixture(html`<furo-ui5-markdown streaming></furo-ui5-markdown>`);
+      assert.isTrue(streamingEl.streaming);
+      streamingEl.markdown = "(c)";
+      await streamingEl.updateComplete;
+      assert.include(streamingEl.shadowRoot!.textContent, "(c)");
+      streamingEl.removeAttribute("streaming");
+      await streamingEl.updateComplete;
+      assert.include(streamingEl.shadowRoot!.textContent, "©");
+    });
   });
 
   // ───────────────────────────────────────────────────────────────────────

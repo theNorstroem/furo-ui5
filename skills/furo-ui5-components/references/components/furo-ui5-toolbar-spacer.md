@@ -40,6 +40,7 @@ It takes no space in calculating toolbar items width.
 
 | Attribute | Type | Default | Description |
 |-----------|------|---------|-------------|
+| `overflow-group` | `string \| undefined` | undefined | Co-overflow tag. |
 | `overflow-priority` | `"Default" \| "NeverOverflow" \| "AlwaysOverflow"` | "Default" | Property used to define the access of the item to the overflow Popover. If "NeverOverflow" option is set, the item never goes in the Popover, if "AlwaysOverflow" - it never comes out of it. |
 | `prevent-overflow-closing` | `boolean` | false | Defines if the toolbar overflow popup should close upon interaction with the item. It will close by default. |
 | `width` | `string \| undefined` | undefined | Defines the width of the spacer. |
@@ -48,6 +49,7 @@ It takes no space in calculating toolbar items width.
 
 | Property | Type | Description |
 |----------|------|-------------|
+| `overflowGroup` | `string \| undefined` | Co-overflow tag. |
 | `overflowPriority` | `ToolbarItemOverflowBehavior` | Property used to define the access of the item to the overflow Popover. If "NeverOverflow" option is set, the item never goes in the Popover, if "AlwaysOverflow" - it never comes out of it. |
 | `preventOverflowClosing` | `boolean` | Defines if the toolbar overflow popup should close upon interaction with the item. It will close by default. |
 | `width` | `string \| undefined` | Defines the width of the spacer. |

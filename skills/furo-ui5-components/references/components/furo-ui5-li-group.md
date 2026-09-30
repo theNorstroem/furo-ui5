@@ -46,7 +46,7 @@ This is the item to use inside a `furo-ui5-list`.
 | Attribute | Type | Default | Description |
 |-----------|------|---------|-------------|
 | `header-accessible-name` | `string \| undefined` | undefined | Defines the accessible name of the header. |
-| `header-text` | `string \| undefined` | undefined | Defines the header text of the furo-ui5-li-group. |
+| `header-text` | `string \| undefined` | undefined | Defines the header text of the group. |
 | `wrapping-type` | `"None" \| "Normal"` | "None" | Defines if the text of the component should wrap when it's too long. When set to "Normal", the content (title, description) will be wrapped using the `furo-ui5-expandable-text` component. |
 
 ## Properties
@@ -54,7 +54,7 @@ This is the item to use inside a `furo-ui5-list`.
 | Property | Type | Description |
 |----------|------|-------------|
 | `headerAccessibleName` | `string \| undefined` | Defines the accessible name of the header. |
-| `headerText` | `string \| undefined` | Defines the header text of the furo-ui5-li-group. |
+| `headerText` | `string \| undefined` | Defines the header text of the group. |
 | `wrappingType` | `WrappingType` | Defines if the text of the component should wrap when it's too long. When set to "Normal", the content (title, description) will be wrapped using the `furo-ui5-expandable-text` component. |
 
 ## Slots
@@ -63,7 +63,7 @@ This is the item to use inside a `furo-ui5-list`.
 
 > **Usage:** Place content directly inside the component without a `slot` attribute.
 
-Defines the items of the `ui5-li-group`.
+Defines the items of the group.
 
 ### `header`
 

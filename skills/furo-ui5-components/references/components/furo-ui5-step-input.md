@@ -116,11 +116,6 @@ In this case, use the regular `furo-ui5-input` instead.
 
 Defines the value state message that will be displayed as pop up under the component.
 
-**Note:** If not specified, a default text (in the respective language) will be displayed.
-
-**Note:** The `valueStateMessage` would be displayed,
-when the component is in `Information`, `Critical` or `Negative` value state.
-
 ## Events
 
 | Event | Detail Type | Description |

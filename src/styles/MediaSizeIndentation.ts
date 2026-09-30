@@ -4,6 +4,9 @@ export default css`
   :root {
     /* Cozy sizes are defined here, compact is in line 110+ */
 
+    /* Spacings */
+
+
     /* Colors */
     color: var(--sapTextColor);
     /*font-size: 16px;*/

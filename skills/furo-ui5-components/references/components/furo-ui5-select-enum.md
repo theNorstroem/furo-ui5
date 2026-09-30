@@ -118,6 +118,7 @@ Defines the component options.
 If more than one option is defined as selected, the last one would be considered as the selected one.
 
 **Note:** Use the `ui5-option` component to define the desired options.
+Use the `ui5-option-group` component to group options.
 
 ### `label`
 

@@ -40,12 +40,15 @@ used in the `furo-ui5-toolbar`.
 | Attribute | Type | Default | Description |
 |-----------|------|---------|-------------|
 | `accessibility-attributes` | `ButtonAccessibilityAttributes` | {} | Defines the additional accessibility attributes that will be applied to the component. |
+| `accessible-description` | `string \| undefined` | undefined | Defines the accessible description of the component. |
 | `accessible-name` | `string \| undefined` | undefined | Defines the accessible ARIA name of the component. |
 | `accessible-name-ref` | `string \| undefined` | undefined | Receives id(or many ids) of the elements that label the component. |
+| `accessible-role` | `"Button" \| "Link"` | "Button" | Defines the ARIA role of the component. |
 | `design` | `"Transparent" \| "Positive" \| "Negative" \| "Default" \| "Emphasized" \| "Attention"` | "Default" | Defines the action design. |
 | `disabled` | `boolean` | false | Defines if the action is disabled. |
 | `end-icon` | `string \| undefined` | undefined | Defines the icon, displayed as graphical element within the component after the button text. |
 | `icon` | `string \| undefined` | undefined | Defines the `icon` source URI. |
+| `overflow-group` | `string \| undefined` | undefined | Co-overflow tag. |
 | `overflow-priority` | `"Default" \| "NeverOverflow" \| "AlwaysOverflow"` | "Default" | Property used to define the access of the item to the overflow Popover. If "NeverOverflow" option is set, the item never goes in the Popover, if "AlwaysOverflow" - it never comes out of it. |
 | `prevent-overflow-closing` | `boolean` | false | Defines if the toolbar overflow popup should close upon interaction with the item. It will close by default. |
 | `show-overflow-text` | `boolean` | false | Defines whether the button text should only be displayed in the overflow popover. |
@@ -58,12 +61,15 @@ used in the `furo-ui5-toolbar`.
 | Property | Type | Description |
 |----------|------|-------------|
 | `accessibilityAttributes` | `ToolbarButtonAccessibilityAttributes` | Defines the additional accessibility attributes that will be applied to the component. |
+| `accessibleDescription` | `string \| undefined` | Defines the accessible description of the component. |
 | `accessibleName` | `string \| undefined` | Defines the accessible ARIA name of the component. |
 | `accessibleNameRef` | `string \| undefined` | Receives id(or many ids) of the elements that label the component. |
+| `accessibleRole` | `ButtonAccessibleRole` | Defines the ARIA role of the component. |
 | `design` | `ButtonDesign` | Defines the action design. |
 | `disabled` | `boolean` | Defines if the action is disabled. |
 | `endIcon` | `string \| undefined` | Defines the icon, displayed as graphical element within the component after the button text. |
 | `icon` | `string \| undefined` | Defines the `icon` source URI. |
+| `overflowGroup` | `string \| undefined` | Co-overflow tag. |
 | `overflowPriority` | `ToolbarItemOverflowBehavior` | Property used to define the access of the item to the overflow Popover. If "NeverOverflow" option is set, the item never goes in the Popover, if "AlwaysOverflow" - it never comes out of it. |
 | `preventOverflowClosing` | `boolean` | Defines if the toolbar overflow popup should close upon interaction with the item. It will close by default. |
 | `showOverflowText` | `boolean` | Defines whether the button text should only be displayed in the overflow popover. |

@@ -31,8 +31,11 @@ use-when: Use to display rich text authored in markdown from a data field.
  - To notify the stream has ended send a `FieldNode` event `stream-ends`.
 
  ##### When using the properties directly (html with js)
- - Enable the streaming mode with setting the attribute `streaming` to true.
- - To notify the stream has ended set the attribute `streaming` to false and the final markdown to the property `markdown`
+ - Enable the streaming mode by setting the property `streaming` to true (or adding the boolean attribute `streaming`).
+ - Assign the complete, accumulated markdown string (not the chunks) to `markdown` on every stream update.
+ - To notify the stream has ended set `streaming` to false (or remove the attribute). The current markdown is then
+   rendered once more with the final renderer; re-assigning `markdown` is not required.
+ - Note: `streaming="false"` is still truthy (HTML boolean attribute semantics), remove the attribute instead.
 
 #### Adding custom renderers
 
@@ -41,3 +44,4 @@ use-when: Use to display rich text authored in markdown from a data field.
 | Attribute | Type | Default | Description |
 |-----------|------|---------|-------------|
 | `markdown` | `string` | - | The markdown string to render |
+| `streaming` | `boolean` | - | Enables the lightweight stream renderer. |

@@ -11,6 +11,13 @@ export interface Markdown extends React.HTMLAttributes<HTMLElement> {
    * The markdown string to render
    */
   markdown?: string;
+
+  /**
+   * Enables the lightweight stream renderer. Assign the complete (accumulated) markdown
+   * repeatedly while `streaming` is true. Setting it back to false triggers a final render
+   * of the current markdown with the full renderer.
+   */
+  streaming?: boolean;
 }
 
 declare module "react" {
@@ -31,8 +38,11 @@ declare module "react" {
        * - To notify the stream has ended send a `FieldNode` event `stream-ends`.
        *
        * ##### When using the properties directly (html with js)
-       * - Enable the streaming mode with setting the attribute `streaming` to true.
-       * - To notify the stream has ended set the attribute `streaming` to false and the final markdown to the property `markdown`
+       * - Enable the streaming mode by setting the property `streaming` to true (or adding the boolean attribute `streaming`).
+       * - Assign the complete, accumulated markdown string (not the chunks) to `markdown` on every stream update.
+       * - To notify the stream has ended set `streaming` to false (or remove the attribute). The current markdown is then
+       * rendered once more with the final renderer; re-assigning `markdown` is not required.
+       * - Note: `streaming="false"` is still truthy (HTML boolean attribute semantics), remove the attribute instead.
        *
        * #### Adding custom renderers
        */

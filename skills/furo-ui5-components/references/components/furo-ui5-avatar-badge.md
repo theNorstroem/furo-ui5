@@ -48,6 +48,7 @@ The badge does not receive keyboard focus.
 
 | Attribute | Type | Default | Description |
 |-----------|------|---------|-------------|
+| `color-scheme` | `string \| undefined` | undefined | Defines the color scheme of the badge using the indication color palette. |
 | `icon` | `string \| undefined` | undefined | Defines the icon name to be displayed inside the badge. |
 | `state` | `"None" \| "Positive" \| "Critical" \| "Negative" \| "Information"` | "None" | Defines the state of the badge, which determines its styling. |
 | `tooltip` | `string \| undefined` | undefined | Defines the tooltip text of the badge icon. |
@@ -56,6 +57,7 @@ The badge does not receive keyboard focus.
 
 | Property | Type | Description |
 |----------|------|-------------|
+| `colorScheme` | `string \| undefined` | Defines the color scheme of the badge using the indication color palette. |
 | `icon` | `string \| undefined` | Defines the icon name to be displayed inside the badge. |
 | `state` | `ValueState` | Defines the state of the badge, which determines its styling. |
 | `tooltip` | `string \| undefined` | Defines the tooltip text of the badge icon. |
