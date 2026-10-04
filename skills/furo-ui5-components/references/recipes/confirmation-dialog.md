@@ -15,10 +15,10 @@ A reusable confirmation dialog pattern with a promise-based API.
 <furo-ui5-dialog id="confirmDialog" header-text="Confirm">
   <div class="message">Are you sure you want to delete this item? This action cannot be undone.</div>
   <ui5-bar slot="footer" design="Footer">
-    <!-- Handle "click" event to cancel -->
-    <furo-ui5-button slot="endContent">Cancel</furo-ui5-button>
-    <!-- Handle "click" event to confirm — use design="Negative" for destructive actions -->
+    <!-- Handle "click" event to confirm — use design="Negative" for destructive actions; the action comes first -->
     <furo-ui5-button slot="endContent" design="Negative">Delete</furo-ui5-button>
+    <!-- Handle "click" event to cancel — Cancel always goes last -->
+    <furo-ui5-button slot="endContent" design="Transparent">Cancel</furo-ui5-button>
   </ui5-bar>
 </furo-ui5-dialog>
 ```

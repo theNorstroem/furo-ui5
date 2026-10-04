@@ -81,8 +81,8 @@ A complete form with client-side validation and submission handling.
     </furo-ui5-form-layout>
 
     <ui5-bar design="Footer">
-      <!-- Handle "click" event to reset form -->
-      <furo-ui5-button slot="endContent">Reset</furo-ui5-button>
+      <!-- Handle "click" event to reset form — Reset belongs at the start of the bar -->
+      <furo-ui5-button slot="startContent" design="Transparent">Reset</furo-ui5-button>
       <!-- Handle "click" event to validate and submit -->
       <furo-ui5-button slot="endContent" design="Emphasized">Submit</furo-ui5-button>
     </ui5-bar>

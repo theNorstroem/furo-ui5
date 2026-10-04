@@ -15,9 +15,9 @@
 - **Grey (Neutral)**: Default, inactive
 
 ## Button Placement Cheat Sheet
-- **Left**: Destructive, reset, secondary
-- **Right**: Cancel, close, primary (emphasized)
-- **One Emphasized button per view**
+- **Start**: Reset, destructive side actions
+- **End**: primary (emphasized) first, other actions next, **Cancel / Close last**
+- **One Emphasized button per view**; other footer buttons are Transparent
 
 ## Typography Cheat Sheet
 - **H1**: Page title (one per page)

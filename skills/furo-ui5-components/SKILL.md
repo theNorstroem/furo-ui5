@@ -222,8 +222,8 @@ ui5-side-navigation {
 <furo-ui5-dialog id="myDialog" header-text="Dialog Title">
   <!-- Dialog content -->
   <ui5-bar slot="footer" design="Footer">
-    <furo-ui5-button slot="endContent">Cancel</furo-ui5-button>
     <furo-ui5-button slot="endContent" design="Emphasized">Save</furo-ui5-button>
+    <furo-ui5-button slot="endContent" design="Transparent">Cancel</furo-ui5-button>
   </ui5-bar>
 </furo-ui5-dialog>
 ```

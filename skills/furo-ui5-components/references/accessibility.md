@@ -161,8 +161,8 @@ Announce dynamic content changes to screen readers:
   accessible-role="AlertDialog">
   <p>Are you sure you want to delete this item?</p>
   <ui5-bar slot="footer">
-    <furo-ui5-button slot="endContent">Cancel</furo-ui5-button>
     <furo-ui5-button slot="endContent" design="Negative">Delete</furo-ui5-button>
+    <furo-ui5-button slot="endContent" design="Transparent">Cancel</furo-ui5-button>
   </ui5-bar>
 </furo-ui5-dialog>
 ```

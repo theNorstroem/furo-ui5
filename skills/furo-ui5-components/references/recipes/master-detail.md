@@ -76,8 +76,8 @@ A master list with detail view and async data loading.
         </div>
 
         <ui5-bar slot="footerArea" design="Footer">
-          <furo-ui5-button slot="endContent">Edit</furo-ui5-button>
           <furo-ui5-button slot="endContent" design="Emphasized">Process</furo-ui5-button>
+          <furo-ui5-button slot="endContent" design="Transparent">Edit</furo-ui5-button>
         </ui5-bar>
       </ui5-dynamic-page>
     </furo-ui5-busy-indicator>
