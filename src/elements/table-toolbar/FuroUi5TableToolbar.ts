@@ -134,7 +134,7 @@ export class FuroUi5TableToolbar extends LitElement {
   static override styles: CSSResult | CSSResult[] = css`
     :host {
       display: block;
-      padding: 0.25rem 0.5rem 0 1rem;
+      padding: var(--furo-ui5-space-4, 0.25rem) var(--furo-ui5-space-8, 0.5rem) 0 var(--furo-ui5-space-16, 1rem);
       border-bottom: var(--sapGroup_TitleBorderWidth) solid var(--sapGroup_TitleBorderColor);
       background-color: var(--sapToolbar_Background, var(--sapGroup_ContentBackground));
       container-type: inline-size;
@@ -158,7 +158,7 @@ export class FuroUi5TableToolbar extends LitElement {
     #mid,
     #action {
       align-items: center;
-      gap: 0.25rem;
+      gap: var(--furo-ui5-space-4, 0.25rem);
     }
 
     #default {
@@ -199,7 +199,7 @@ export class FuroUi5TableToolbar extends LitElement {
     ::slotted(ui5-title) {
       font-size: var(--sapFontHeader5Size);
       align-self: center;
-      margin: 6px 0;
+      margin: var(--furo-ui5-space-6, 0.375rem) 0;
     }
 
     /* stacked */

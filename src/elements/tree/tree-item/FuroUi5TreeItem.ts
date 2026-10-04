@@ -348,7 +348,7 @@ export class FuroUi5TreeItem extends LitElement {
     }
 
     ui5-icon {
-      margin-right: 0.5rem;
+      margin-right: var(--furo-ui5-space-8, 0.5rem);
     }
 
     @keyframes error-pulse {
@@ -408,8 +408,8 @@ export class FuroUi5TreeItem extends LitElement {
     :host([is-group-label]) {
       border-top: 1px solid var(--sapList_GroupHeaderBorderColor, #00d9d9);
       background: var(--sapList_GroupHeaderBackground);
-      margin-top: 0.25rem;
-      padding-top: 0.25rem;
+      margin-top: var(--furo-ui5-space-4, 0.25rem);
+      padding-top: var(--furo-ui5-space-4, 0.25rem);
       border-radius: 0;
     }
 
@@ -467,7 +467,7 @@ export class FuroUi5TreeItem extends LitElement {
 
     furo-ui5-bool-icon {
       --_ui5-tree-toggle-icon-size: 1rem;
-      margin-right: 0.5rem;
+      margin-right: var(--furo-ui5-space-8, 0.5rem);
     }
 
     span {

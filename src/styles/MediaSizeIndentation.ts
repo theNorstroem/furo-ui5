@@ -2,10 +2,19 @@ import { css } from "lit";
 // language=CSS
 export default css`
   :root {
-    /* Cozy sizes are defined here, compact is in line 110+ */
+    /* Cozy sizes are defined here, compact is in line 51+ */
 
-    /* Spacings */
-
+    /* Spacings: the spacing scale. Step names are the size in px at a 16px root.
+       Use as var(--furo-ui5-space-8, 0.5rem) so components still work without the global sheet. */
+    --furo-ui5-space-4: 0.25rem;
+    --furo-ui5-space-6: 0.375rem;
+    --furo-ui5-space-8: 0.5rem;
+    --furo-ui5-space-10: 0.625rem;
+    --furo-ui5-space-12: 0.75rem;
+    --furo-ui5-space-16: 1rem;
+    --furo-ui5-space-24: 1.5rem;
+    --furo-ui5-space-32: 2rem;
+    --furo-ui5-space-48: 3rem;
 
     /* Colors */
     color: var(--sapTextColor);
@@ -15,14 +24,14 @@ export default css`
     background-color: var(--sapBackgroundColor);
 
     /* Forms "cell padding" */
-    --furo-ui5-responsive-layout-row-gap: 1rem;
-    --furo-ui5-responsive-layout-column-gap: 1rem;
+    --furo-ui5-responsive-layout-row-gap: var(--furo-ui5-space-16);
+    --furo-ui5-responsive-layout-column-gap: var(--furo-ui5-space-16);
 
     /* Base sizes*/
     --FuroUi5Base_min_width: 2.5rem;
     --FuroUi5Icon_font_size: 1.375rem;
     --FuroUi5Base_padding: 0.5625rem;
-    --FuroUi5GridGapSize: 1rem;
+    --FuroUi5GridGapSize: var(--furo-ui5-space-16);
 
     /* Table */
     --_ui5_load_more_text_height: 2.75rem;
@@ -83,52 +92,52 @@ export default css`
   /* Extra small devices (phones) */
   @media (max-width: 599px) {
     body {
-      --MediaSizeIndentation: 0.625rem 1rem 0.25rem 1rem;
-      --MediaSizeIndentationTop: 0.625rem;
-      --MediaSizeIndentationEnd: 1rem;
-      --MediaSizeIndentationBottom: 0.25rem;
-      --MediaSizeIndentationStart: 1rem;
+      --MediaSizeIndentation: var(--furo-ui5-space-10) var(--furo-ui5-space-16) var(--furo-ui5-space-4) var(--furo-ui5-space-16);
+      --MediaSizeIndentationTop: var(--furo-ui5-space-10);
+      --MediaSizeIndentationEnd: var(--furo-ui5-space-16);
+      --MediaSizeIndentationBottom: var(--furo-ui5-space-4);
+      --MediaSizeIndentationStart: var(--furo-ui5-space-16);
 
-      --furo-ui5-responsive-layout-row-gap: 0.625rem;
-      --furo-ui5-responsive-layout-column-gap: 0.625rem;
-      --furo-ui5-horizontal-flex-space: 0.25rem;
+      --furo-ui5-responsive-layout-row-gap: var(--furo-ui5-space-10);
+      --furo-ui5-responsive-layout-column-gap: var(--furo-ui5-space-10);
+      --furo-ui5-horizontal-flex-space: var(--furo-ui5-space-4);
     }
   }
 
   /* Small devices (portrait tablets and large phones) */
   @media (min-width: 600px) {
     body {
-      --MediaSizeIndentation: 0.625rem 2rem 0.25rem 2rem;
-      --MediaSizeIndentationTop: 0.625rem;
-      --MediaSizeIndentationEnd: 2rem;
-      --MediaSizeIndentationBottom: 0.25rem;
-      --MediaSizeIndentationStart: 2rem;
-      --FuroUi5pocHeaderPanelPadding: 0.625rem 1rem 0 1rem;
-      --furo-ui5-horizontal-flex-space: 0.25rem;
+      --MediaSizeIndentation: var(--furo-ui5-space-10) var(--furo-ui5-space-32) var(--furo-ui5-space-4) var(--furo-ui5-space-32);
+      --MediaSizeIndentationTop: var(--furo-ui5-space-10);
+      --MediaSizeIndentationEnd: var(--furo-ui5-space-32);
+      --MediaSizeIndentationBottom: var(--furo-ui5-space-4);
+      --MediaSizeIndentationStart: var(--furo-ui5-space-32);
+      --FuroUi5pocHeaderPanelPadding: var(--furo-ui5-space-10) var(--furo-ui5-space-16) 0 var(--furo-ui5-space-16);
+      --furo-ui5-horizontal-flex-space: var(--furo-ui5-space-4);
     }
   }
 
   /* Medium devices (landscape tablets) */
   @media (min-width: 1024px) {
     body {
-      --MediaSizeIndentation: 1rem 2rem 0.5rem 2rem;
-      --MediaSizeIndentationTop: 1rem;
-      --MediaSizeIndentationEnd: 2rem;
-      --MediaSizeIndentationBottom: 0.5rem;
-      --MediaSizeIndentationStart: 2rem;
-      --furo-ui5-horizontal-flex-space: 0.4rem;
+      --MediaSizeIndentation: var(--furo-ui5-space-16) var(--furo-ui5-space-32) var(--furo-ui5-space-8) var(--furo-ui5-space-32);
+      --MediaSizeIndentationTop: var(--furo-ui5-space-16);
+      --MediaSizeIndentationEnd: var(--furo-ui5-space-32);
+      --MediaSizeIndentationBottom: var(--furo-ui5-space-8);
+      --MediaSizeIndentationStart: var(--furo-ui5-space-32);
+      --furo-ui5-horizontal-flex-space: var(--furo-ui5-space-6);
     }
   }
 
   /* Large devices (laptops/desktops) */
   @media (min-width: 1440px) {
     body {
-      --MediaSizeIndentation: 2rem 3rem 1rem 3rem;
-      --MediaSizeIndentationTop: 2rem;
-      --MediaSizeIndentationEnd: 3rem;
-      --MediaSizeIndentationBottom: 0.75rem;
-      --MediaSizeIndentationStart: 3rem;
-      --furo-ui5-horizontal-flex-space: 0.5rem;
+      --MediaSizeIndentation: var(--furo-ui5-space-32) var(--furo-ui5-space-48) var(--furo-ui5-space-16) var(--furo-ui5-space-48);
+      --MediaSizeIndentationTop: var(--furo-ui5-space-32);
+      --MediaSizeIndentationEnd: var(--furo-ui5-space-48);
+      --MediaSizeIndentationBottom: var(--furo-ui5-space-12);
+      --MediaSizeIndentationStart: var(--furo-ui5-space-48);
+      --furo-ui5-horizontal-flex-space: var(--furo-ui5-space-8);
     }
   }
 

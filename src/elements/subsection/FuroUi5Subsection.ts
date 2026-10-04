@@ -136,7 +136,7 @@ export class FuroUi5Subsection extends LitElement {
     :host {
       display: block;
       background: var(--sapObjectHeader_Background);
-      padding: 1rem;
+      padding: var(--furo-ui5-space-16, 1rem);
     }
 
     :host(:first-of-type) {
@@ -152,11 +152,11 @@ export class FuroUi5Subsection extends LitElement {
     }
 
     :host([full-width]) {
-      padding: 0 0 0.75rem 0;
+      padding: 0 0 var(--furo-ui5-space-12, 0.75rem) 0;
     }
 
     :host([full-width][heading]) {
-      padding: 0.75rem 0 0.75rem 0;
+      padding: var(--furo-ui5-space-12, 0.75rem) 0 var(--furo-ui5-space-12, 0.75rem) 0;
     }
 
     :host([full-width]:not([heading])) .heading {
@@ -171,7 +171,7 @@ export class FuroUi5Subsection extends LitElement {
     :host([full-width]) .less,
     :host([full-width]) .heading {
       box-sizing: border-box;
-      padding-inline: 1rem;
+      padding-inline: var(--furo-ui5-space-16, 1rem);
     }
 
     :host([hidden]) {
@@ -180,7 +180,7 @@ export class FuroUi5Subsection extends LitElement {
 
     slot[name="more"] {
       display: none;
-      padding-top: 1rem;
+      padding-top: var(--furo-ui5-space-16, 1rem);
     }
 
     :host([expanded]) slot[name="more"] {
@@ -189,7 +189,7 @@ export class FuroUi5Subsection extends LitElement {
 
     :host([expanded]) .less {
       display: flex;
-      padding-top: 1rem;
+      padding-top: var(--furo-ui5-space-16, 1rem);
     }
 
     .less {

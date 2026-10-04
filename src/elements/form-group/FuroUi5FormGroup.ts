@@ -49,7 +49,7 @@ export class FuroUi5FormGroup extends LitElement {
       font-size: var(--sapFontSize, 0.875rem);
       font-weight: 700;
       padding-inline: 0;
-      margin-bottom: 0.25rem;
+      margin-bottom: var(--furo-ui5-space-4, 0.25rem);
     }
 
     fieldset {
@@ -57,10 +57,10 @@ export class FuroUi5FormGroup extends LitElement {
       margin-inline: 0;
       padding-inline: 0;
       display: grid;
-      grid-row-gap: 0.625rem;
-      grid-column-gap: 0.625rem;
+      grid-row-gap: var(--furo-ui5-space-10, 0.625rem);
+      grid-column-gap: var(--furo-ui5-space-10, 0.625rem);
       grid-template-columns: repeat(1, 1fr);
-      margin-bottom: 0.375rem;
+      margin-bottom: var(--furo-ui5-space-6, 0.375rem);
     }
 
     ::slotted(*[spacer]) {
@@ -73,16 +73,16 @@ export class FuroUi5FormGroup extends LitElement {
       }
 
       fieldset {
-        grid-row-gap: 1rem;
-        grid-column-gap: 1rem;
+        grid-row-gap: var(--furo-ui5-space-16, 1rem);
+        grid-column-gap: var(--furo-ui5-space-16, 1rem);
         --spacerDisplay: none;
       }
     }
     @container (min-width: 1296px) {
       fieldset {
         grid-template-columns: repeat(2, 1fr);
-        grid-row-gap: 1rem;
-        grid-column-gap: 1rem;
+        grid-row-gap: var(--furo-ui5-space-16, 1rem);
+        grid-column-gap: var(--furo-ui5-space-16, 1rem);
       }
       ::slotted(*[spacer]) {
         display: block;
@@ -91,8 +91,8 @@ export class FuroUi5FormGroup extends LitElement {
     @container (min-width: 1836px) {
       fieldset {
         grid-template-columns: repeat(3, 1fr);
-        grid-row-gap: 1rem;
-        grid-column-gap: 1rem;
+        grid-row-gap: var(--furo-ui5-space-16, 1rem);
+        grid-column-gap: var(--furo-ui5-space-16, 1rem);
       }
       ::slotted(*[spacer]) {
         display: block;

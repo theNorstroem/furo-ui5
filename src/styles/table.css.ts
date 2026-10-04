@@ -50,7 +50,7 @@ const TableCss = css`
     background-color: var(--sapList_Background, #ffffff);
     font-weight: bold;
     box-sizing: border-box;
-    padding: 0.5rem;
+    padding: var(--furo-ui5-space-8, 0.5rem);
     text-align: start;
     vertical-align: middle;
     width: inherit;
@@ -83,7 +83,7 @@ const TableCss = css`
 
   td {
     display: table-cell;
-    padding: 0.25rem 0.5rem;
+    padding: var(--furo-ui5-space-4, 0.25rem) var(--furo-ui5-space-8, 0.5rem);
     box-sizing: border-box;
     color: var(--sapList_TextColor);
     height: var(--ui5_table_row_height, 2.75rem);

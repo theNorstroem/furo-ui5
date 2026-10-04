@@ -460,7 +460,7 @@ export class FuroUi5HeaderPanel extends LitElement {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      row-gap: 0.625rem;
+      row-gap: var(--furo-ui5-space-10, 0.625rem);
     }
 
     #titleblock > *,
@@ -473,7 +473,7 @@ export class FuroUi5HeaderPanel extends LitElement {
       display: flex;
       align-items: start;
       flex-wrap: wrap;
-      row-gap: 0.5rem;
+      row-gap: var(--furo-ui5-space-8, 0.5rem);
     }
 
     .actions {
@@ -482,8 +482,8 @@ export class FuroUi5HeaderPanel extends LitElement {
       justify-content: end;
       min-width: 200px;
       flex-wrap: wrap;
-      column-gap: 0.5rem;
-      row-gap: 0.5rem;
+      column-gap: var(--furo-ui5-space-8, 0.5rem);
+      row-gap: var(--furo-ui5-space-8, 0.5rem);
     }
 
     .header-title {
@@ -491,7 +491,7 @@ export class FuroUi5HeaderPanel extends LitElement {
     }
 
     .variant-button {
-      margin-left: -0.5rem;
+      margin-left: calc(-1 * var(--furo-ui5-space-8, 0.5rem));
       height: 2rem;
       --sapButton_Lite_Hover_Background: none;
     }
@@ -507,7 +507,7 @@ export class FuroUi5HeaderPanel extends LitElement {
     }
 
     #variantIcon {
-      margin-left: 0.25rem;
+      margin-left: var(--furo-ui5-space-4, 0.25rem);
       width: 1.5rem;
       height: 1.5rem;
     }
@@ -519,7 +519,7 @@ export class FuroUi5HeaderPanel extends LitElement {
     }
 
     .avatar {
-      margin-inline-end: 1rem;
+      margin-inline-end: var(--furo-ui5-space-16, 1rem);
     }
 
     :host([fixed]) .splitter_bar {

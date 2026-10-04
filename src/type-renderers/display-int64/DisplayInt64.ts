@@ -49,7 +49,7 @@ export class DisplayInt64 extends LitElement {
 
       :host([data-size*="size-l"]),
       :host([data-size*="size-xl"]) {
-        padding-top: 0.5rem;
+        padding-top: var(--furo-ui5-space-8, 0.5rem);
       }
 
       :host([value-state="Positive"]),

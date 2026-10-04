@@ -1,7 +1,7 @@
 {
   "name": "@furo/ui5",
   "description": "SAP UI5 Web Components code completion and data bindings for @furo/open-models",
-  "version": "2.0.0-RC.37",
+  "version": "2.0.0-RC.38",
   "homepage": "https://github.com/eclipse/eclipsefuro-web/tree/main/packages/furo-ui5",
   "repository": {
     "type": "git",
@@ -1169,15 +1169,15 @@
   "peerDependencies": {
     "@furo/layout": "^3.0.0-RC.15",
     "@furo/open-models": "^1.22.4",
-    "@ui5/webcomponents": "^2.27.0",
-    "@ui5/webcomponents-base": "^2.27.0",
-    "@ui5/webcomponents-compat": "^2.27.0",
-    "@ui5/webcomponents-fiori": "^2.27.0",
-    "@ui5/webcomponents-icons": "^2.27.0",
-    "@ui5/webcomponents-icons-business-suite": "^2.27.0",
-    "@ui5/webcomponents-icons-tnt": "^2.27.0",
-    "@ui5/webcomponents-localization": "^2.27.0",
-    "@ui5/webcomponents-theming": "^2.27.0",
+    "@ui5/webcomponents": "^2.27.2",
+    "@ui5/webcomponents-base": "^2.27.2",
+    "@ui5/webcomponents-compat": "^2.27.2",
+    "@ui5/webcomponents-fiori": "^2.27.2",
+    "@ui5/webcomponents-icons": "^2.27.2",
+    "@ui5/webcomponents-icons-business-suite": "^2.27.2",
+    "@ui5/webcomponents-icons-tnt": "^2.27.2",
+    "@ui5/webcomponents-localization": "^2.27.2",
+    "@ui5/webcomponents-theming": "^2.27.2",
     "lit": "^3.3.1"
   },
   "dependencies": {

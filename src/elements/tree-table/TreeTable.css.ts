@@ -126,57 +126,63 @@ const TreeTableCSS = css`
     box-shadow: inset 1px -1px 0 0 var(--sapGroup_ContentBorderColor);
   }
 
+  /* tree indentation: 0.5rem + one level-indent per level below the root, plus the icon gap for rows without a toggle icon */
+  *[furo-ui5-tree-table] {
+    --furo-ui5-tree-table-level-indent: var(--furo-ui5-space-16, 1rem);
+    --furo-ui5-tree-table-icon-gap: var(--furo-ui5-space-32, 2rem);
+  }
+
   *[furo-ui5-tree-table] tr[aria-level="1"] td:first-child {
-    padding-left: 0.5rem;
+    padding-left: var(--furo-ui5-space-8, 0.5rem);
   }
 
   *[furo-ui5-tree-table] tr[aria-level="1"] td:first-child:not(:has(furo-ui5-icon)) {
-    padding-left: 2.5rem;
+    padding-left: calc(var(--furo-ui5-space-8, 0.5rem) + var(--furo-ui5-tree-table-icon-gap));
   }
 
   *[furo-ui5-tree-table] tr[aria-level="2"] td:first-child {
-    padding-left: 1.5rem;
+    padding-left: calc(var(--furo-ui5-space-8, 0.5rem) + 1 * var(--furo-ui5-tree-table-level-indent));
   }
 
   *[furo-ui5-tree-table] tr[aria-level="2"] td:first-child:not(:has(furo-ui5-icon)) {
-    padding-left: 3.5rem;
+    padding-left: calc(var(--furo-ui5-space-8, 0.5rem) + 1 * var(--furo-ui5-tree-table-level-indent) + var(--furo-ui5-tree-table-icon-gap));
   }
 
   *[furo-ui5-tree-table] tr[aria-level="3"] td:first-child {
-    padding-left: 2.5rem;
+    padding-left: calc(var(--furo-ui5-space-8, 0.5rem) + 2 * var(--furo-ui5-tree-table-level-indent));
   }
 
   *[furo-ui5-tree-table] tr[aria-level="3"] td:first-child:not(:has(furo-ui5-icon)) {
-    padding-left: 4.5rem;
+    padding-left: calc(var(--furo-ui5-space-8, 0.5rem) + 2 * var(--furo-ui5-tree-table-level-indent) + var(--furo-ui5-tree-table-icon-gap));
   }
 
   *[furo-ui5-tree-table] tr[aria-level="4"] td:first-child {
-    padding-left: 3.5rem;
+    padding-left: calc(var(--furo-ui5-space-8, 0.5rem) + 3 * var(--furo-ui5-tree-table-level-indent));
   }
 
   *[furo-ui5-tree-table] tr[aria-level="4"] td:first-child:not(:has(furo-ui5-icon)) {
-    padding-left: 5.5rem;
+    padding-left: calc(var(--furo-ui5-space-8, 0.5rem) + 3 * var(--furo-ui5-tree-table-level-indent) + var(--furo-ui5-tree-table-icon-gap));
   }
 
   *[furo-ui5-tree-table] tr[aria-level="5"] td:first-child {
-    padding-left: 4.5rem;
+    padding-left: calc(var(--furo-ui5-space-8, 0.5rem) + 4 * var(--furo-ui5-tree-table-level-indent));
   }
 
   *[furo-ui5-tree-table] tr[aria-level="5"] td:first-child:not(:has(furo-ui5-icon)) {
-    padding-left: 6.5rem;
+    padding-left: calc(var(--furo-ui5-space-8, 0.5rem) + 4 * var(--furo-ui5-tree-table-level-indent) + var(--furo-ui5-tree-table-icon-gap));
   }
 
   *[furo-ui5-tree-table] tr[aria-level="6"] td:first-child {
-    padding-left: 5.5rem;
+    padding-left: calc(var(--furo-ui5-space-8, 0.5rem) + 5 * var(--furo-ui5-tree-table-level-indent));
   }
 
   *[furo-ui5-tree-table] tr[aria-level="6"] td:first-child:not(:has(furo-ui5-icon)) {
-    padding-left: 7.5rem;
+    padding-left: calc(var(--furo-ui5-space-8, 0.5rem) + 5 * var(--furo-ui5-tree-table-level-indent) + var(--furo-ui5-tree-table-icon-gap));
   }
 
   *[furo-ui5-tree-table] furo-ui5-icon[tree-icon] {
     cursor: pointer;
-    margin-inline: 0.5rem;
+    margin-inline: var(--furo-ui5-space-8, 0.5rem);
     color: var(--sapHighlightColor);
     width: 1rem;
     height: 1rem;
@@ -250,14 +256,14 @@ const TreeTableCSS = css`
   }
 
   th:first-child {
-    padding-left: 1rem;
+    padding-left: var(--furo-ui5-space-16, 1rem);
   }
   th {
     color: var(--sapList_HeaderTextColor);
     background-color: var(--sapList_Background, #ffffff);
     font-weight: bold;
     box-sizing: border-box;
-    padding: 0.5rem;
+    padding: var(--furo-ui5-space-8, 0.5rem);
     text-align: start;
     vertical-align: middle;
     width: inherit;
@@ -285,7 +291,7 @@ const TreeTableCSS = css`
 
   td {
     display: table-cell;
-    padding: 0.25rem 0.5rem;
+    padding: var(--furo-ui5-space-4, 0.25rem) var(--furo-ui5-space-8, 0.5rem);
     box-sizing: border-box;
     color: var(--sapList_TextColor);
     height: var(--ui5_table_row_height, 2.75rem);

@@ -38,14 +38,14 @@ import { TableCss } from "@/styles/table.css";
  * @appliesMixin FBP
  */
 export class FuroUi5Markdown extends LitElement {
-  private mdFinal: MarkdownIt = MarkdownIt({
+  private mdFinal = MarkdownIt({
     html: true,
     linkify: true,
     typographer: true,
     breaks: true,
   });
 
-  private mdStream: MarkdownIt = MarkdownIt({
+  private mdStream = MarkdownIt({
     html: true,
     linkify: true,
     typographer: false,
@@ -282,8 +282,8 @@ export class FuroUi5Markdown extends LitElement {
 
         blockquote {
           border-left: 3px solid var(--sapScrollBar_FaceColor);
-          margin-left: 1rem;
-          padding-left: 1rem;
+          margin-left: var(--furo-ui5-space-16, 1rem);
+          padding-left: var(--furo-ui5-space-16, 1rem);
         }
 
         pre {

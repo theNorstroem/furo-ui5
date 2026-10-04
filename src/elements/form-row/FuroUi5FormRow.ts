@@ -63,12 +63,12 @@ export class FuroUi5FormRow extends LitElement {
     /* remove big margin from rating indicator */
 
     ::slotted(furo-ui5-rating-indicator) {
-      margin-block-start: 0.25rem;
+      margin-block-start: var(--furo-ui5-space-4, 0.25rem);
       font-size: 1rem;
     }
 
     ::slotted(furo-ui5-link) {
-      margin-block-start: 0.5rem;
+      margin-block-start: var(--furo-ui5-space-8, 0.5rem);
     }
 
     ::slotted(furo-ui5-checkbox[wrapping-type="None"]),
@@ -86,7 +86,7 @@ export class FuroUi5FormRow extends LitElement {
 
       /* for text content */
       slot[name="text"]::slotted(*) {
-        padding-block-start: 0.5rem;
+        padding-block-start: var(--furo-ui5-space-8, 0.5rem);
       }
 
       .field {
@@ -103,7 +103,7 @@ export class FuroUi5FormRow extends LitElement {
       .label {
         grid-column: span 4 / auto;
         text-align: end;
-        padding-block-start: 0.5rem;
+        padding-block-start: var(--furo-ui5-space-8, 0.5rem);
       }
 
       .field {
@@ -121,7 +121,7 @@ export class FuroUi5FormRow extends LitElement {
       .label {
         grid-column: span 3 / auto;
         text-align: end;
-        padding-block-start: 0.5rem;
+        padding-block-start: var(--furo-ui5-space-8, 0.5rem);
       }
 
       .field {

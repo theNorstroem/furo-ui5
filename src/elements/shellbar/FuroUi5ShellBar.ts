@@ -36,7 +36,7 @@ export class FuroUi5ShellBar extends ShellBar {
           min-width: 0;
           width: 2rem;
           height: 2rem;
-          padding: 0.25rem;
+          padding: var(--furo-ui5-space-4, 0.25rem);
           pointer-events: none;
         }
 

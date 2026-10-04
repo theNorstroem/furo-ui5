@@ -62,6 +62,9 @@ Two things worth knowing when touching it, both of which come from `@furo/open-m
 
 It renders into the **light DOM** with `display: contents` (a document-level adopted stylesheet, since light DOM has no `:host`), so the renderer participates in the surrounding layout and application CSS still reaches it.
 
+### Spacing scale
+Spacing (padding/margin/gap) uses the `--furo-ui5-space-{4,6,8,10,12,16,24,32,48}` steps defined in `src/styles/MediaSizeIndentation.ts` (name = px at a 16px root). Always write a literal fallback — `var(--furo-ui5-space-8, 0.5rem)` — because the tokens only exist once `@/Assets` applies GlobalStyles. Don't introduce new raw spacing values; deliberate one-offs (e.g. the header-panel splitter offsets, 1px hairlines) stay literal.
+
 ### Path alias
 `@/*` resolves to `src/*` (tsconfig + vite). After `tsc`, `tsc-alias` rewrites these to relative paths in `dist/`. Use `@/...` in source, never relative-up-out-of-src.
 

@@ -28,7 +28,7 @@ export class FuroUi5TableToolbarSeparator extends LitElement {
       width: 1px;
       height: 1.5rem;
       background: var(--sapToolbar_SeparatorColor);
-      margin: 0 0.25rem;
+      margin: 0 var(--furo-ui5-space-4, 0.25rem);
     }
   `;
 }
